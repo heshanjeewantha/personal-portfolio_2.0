@@ -1,16 +1,26 @@
-import { Col } from "react-bootstrap";
+import { ArrowUpRight } from "react-bootstrap-icons";
 
-export const ProjectCard = ({ title, description, imgUrl }) => {
+export const ProjectCard = ({ title, description, imgUrl, date, skills }) => {
   return (
-    <Col xs={12} sm={6} md={7}> {/* Full width on extra small screens, two cards per row on small and medium screens */}
-      <div className="proj-imgbx">
-        <img src={imgUrl} alt={title} style={{ width: "100%", height: "auto" }} />
-        <div className="proj-txtx">
-          <h4>{title}</h4>
-          <span>{description}</span><br></br>
-          <span>Click to view</span>
-        </div>
+    <article className="project-card">
+      <div className="project-card-image">
+        <img src={imgUrl} alt={`${title} project preview`} />
+        <span className="project-card-open" aria-hidden="true">
+          <ArrowUpRight />
+        </span>
       </div>
-    </Col>
+      <div className="project-card-content">
+        <div className="project-card-heading">
+          <h3>{title.trim()}</h3>
+          <span>{date}</span>
+        </div>
+        <p>{description}</p>
+        <ul className="project-card-skills" aria-label={`${title} technologies`}>
+          {skills.split(/[·,]/).map((skill) => skill.trim()).filter(Boolean).map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 };

@@ -1,5 +1,6 @@
 import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
 import { ProjectCard } from "./ProjectCard";
+import { CertificateCard } from "./CertificateCard";
 import projImg1 from "../assets/img/project-img11.png";
 import projImg2 from "../assets/img/project-img2.png";
 import projImg3 from "../assets/img/project-img.png";
@@ -184,9 +185,67 @@ export const Projects = () => {
       skills:  "react",
     },
 
-   
-   
-   ,
+  ];
+
+  const certificates = [
+    {
+      title: "AI/ML Engineer - Stage 1",
+      issuer: "SLIIT",
+      issued: "January 2025",
+      credential: "bjmolljpvt",
+      skills: "Artificial Intelligence (AI) · Python · TensorFlow · Machine Learning",
+      link: "https://code.sliit.org/certificates/bjmolljpvt",
+    },
+    {
+      title: "Azure Fundamentals",
+      issuer: "Simplilearn",
+      issued: "January 2025",
+      skills: "Microsoft Azure",
+      link: "https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzI4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvNzc4ODAzN184MDQ2OTE0MTczNzIxMDU2NDkyOS5wbmciLCJ1c2VybmFtZSI6Imhlc2hhbiBKZWV3YW50aGEifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fdashboard%2Fcertificate&%24web_only=true&_branch_match_id=1354836618965133056&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz8grdiy2SE9KD0yyrytKTUstKsrMS49PKsovL04tsvUBqkpN8cwDADd9foxBAAAA",
+    },
+    {
+      title: "C# (Basic)",
+      issuer: "HackerRank",
+      issued: "January 2025",
+      credential: "a06724facd17",
+      link: "https://www.hackerrank.com/certificates/a06724facd17",
+    },
+    {
+      title: "Introduction to C#",
+      issuer: "Sololearn",
+      issued: "January 2025",
+      skills: "C# · Problem Analysis",
+      link: "https://www.sololearn.com/certificates/CC-UHFI03HH",
+    },
+    {
+      title: "Postman API Fundamentals Student Expert",
+      issuer: "Postman",
+      issued: "July 2024",
+      skills: "API · Testing · Scripting",
+      link: "https://badgr.com/public/assertions/GIvETbzNRcmDAcND-lPIeQ?identity__email=heshanjeewantha@gmail.com",
+    },
+    {
+      title: "Python for Beginners",
+      issuer: "University of Moratuwa",
+      issued: "June 2024",
+      credential: "pwK9SqGlxA",
+      skills: "Python",
+      link: "https://open.uom.lk/lms/mod/customcert/verify_certificate.php",
+    },
+    {
+      title: "Create a Website Using WordPress",
+      issuer: "Coursera",
+      issued: "January 2024",
+      credential: "RTZRRJ5MC6TZ",
+      skills: "Web Hosting · WordPress",
+      link: "https://www.coursera.org/account/accomplishments/verify/RTZRRJ5MC6TZ",
+    },
+    {
+      title: "Communication and Interpersonal Skills at Work",
+      issuer: "University of Leeds",
+      skills: "Communication · Interpersonal Skills",
+      link: "https://www.futurelearn.com/certificates/lgrol6y",
+    },
   ];
 
   return (
@@ -199,184 +258,53 @@ export const Projects = () => {
                 <div
                   className={isVisible ? "animate__animated animate__fadeIn" : ""}
                 >
-                  <h2>Projects & Certificates</h2>
-                  <p>
-                    Below are some of the noteworthy projects I have worked on . 
-                    Click on the images to explore the details and source code of each project.
+                  <h2>Selected Work</h2>
+                  <p className="project-intro">
+                    A selection of projects and professional learning that
+                    reflect my experience across modern software development.
                   </p>
-                  <Tab.Container id="projects-tabs" defaultActiveKey="first">
+                  <Tab.Container id="projects-tabs" defaultActiveKey="projects">
                     <Nav
                       variant="pills"
                       className="nav-pills mb-5 justify-content-center align-items-center"
                       id="pills-tab"
                     >
                       <Nav.Item>
-                        <Nav.Link eventKey="first">Projects</Nav.Link>
+                        <Nav.Link eventKey="projects">Projects</Nav.Link>
                       </Nav.Item>
                       <Nav.Item>
-                        <Nav.Link eventKey="second">Certificates</Nav.Link>
-                      </Nav.Item>
-                      <Nav.Item>
-                        <Nav.Link eventKey="third">Other</Nav.Link>
+                        <Nav.Link eventKey="certificates">Certificates</Nav.Link>
                       </Nav.Item>
                     </Nav>
                     <Tab.Content
                       id="slideInUp"
                       className={isVisible ? "animate__animated animate__slideInUp" : ""}
                     >
-                      <Tab.Pane eventKey="first">
-                        <Row>
-                          {projects.map((project, index) => {
-                            return (
-                              <Col md={4} key={index}>
-                                <a
-                                  href={project.link}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  <ProjectCard {...project} />
-                                </a>
-                              </Col>
-                            );
-                          })}
+                      <Tab.Pane eventKey="projects">
+                        <Row className="project-grid">
+                          {projects.map((project) => (
+                            <Col xs={12} sm={6} lg={4} key={project.title}>
+                              <a
+                                className="project-card-link"
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`View ${project.title.trim()} on GitHub`}
+                              >
+                                <ProjectCard {...project} />
+                              </a>
+                            </Col>
+                          ))}
                         </Row>
                       </Tab.Pane>
-                      <Tab.Pane eventKey="second">
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center', margin: '20px 0' }}>
-    {/* Card 1 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>AI/ML Engineer - Stage 1</h3>
-      <p>SLIIT</p>
-      <p>Issued Jan 2025</p>
-      <p>Credential ID: bjmolljpvt</p>
-      <p>Skills: Artificial Intelligence (AI), Python, TensorFlow, Machine Learning</p>
-      <a 
-        href="https://code.sliit.org/certificates/bjmolljpvt" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 2 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Azure Fundamentals</h3>
-      <p>Simplilearn</p>
-      <p>Issued Jan 2025</p>
-      <p>Skills: Microsoft Azure</p>
-      <a 
-        href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzI4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvNzc4ODAzN184MDQ2OTE0MTczNzIxMDU2NDkyOS5wbmciLCJ1c2VybmFtZSI6Imhlc2hhbiBKZWV3YW50aGEifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fdashboard%2Fcertificate&%24web_only=true&_branch_match_id=1354836618965133056&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz8grdiy2SE9KD0yyrytKTUstKsrMS49PKsovL04tsvUBqkpN8cwDADd9foxBAAAA" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 3 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>C# (Basic)</h3>
-      <p>HackerRank</p>
-      <p>Issued Jan 2025</p>
-      <p>Credential ID: a06724facd17</p>
-      <a 
-        href="https://www.hackerrank.com/certificates/a06724facd17" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 4 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Introduction to C#</h3>
-      <p>Sololearn</p>
-      <p>Issued Jan 2025</p>
-      <p>Skills: C#, Problem Analysis</p>
-      <a 
-        href="https://www.sololearn.com/certificates/CC-UHFI03HH" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 5 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Postman API Fundamentals Student Expert</h3>
-      <p>Postman</p>
-      <p>Issued Jul 2024</p>
-      <p>Skills: API, Testing, Scripting</p>
-      <a 
-        href="https://badgr.com/public/assertions/GIvETbzNRcmDAcND-lPIeQ?identity__email=heshanjeewantha@gmail.com" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 6 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Python for Beginners</h3>
-      <p>University of Moratuwa</p>
-      <p>Issued Jun 2024</p>
-      <p>Credential ID: pwK9SqGlxA</p>
-      <p>Skills: Python</p>
-      <a 
-        href="https://open.uom.lk/lms/mod/customcert/verify_certificate.php" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 7 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Create a Website Using WordPress</h3>
-      <p>Coursera</p>
-      <p>Issued Jan 2024</p>
-      <p>Credential ID: RTZRRJ5MC6TZ</p>
-      <p>Skills: Web Hosting, WordPress</p>
-      <a 
-        href="https://www.coursera.org/account/accomplishments/verify/RTZRRJ5MC6TZ" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-
-    {/* Card 8 */}
-    <div style={{ backgroundColor: 'purple', color: 'white', width: '250px', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-      <h3>Communication and Interpersonal Skills at Work</h3>
-      <p>University of Leeds</p>
-      <p>Skills: Communication, Interpersonal Skills</p>
-      <a 
-        href="https://www.futurelearn.com/certificates/lgrol6y" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        style={{ color: 'blue', textDecoration: 'underline', fontWeight: 'bold' }}
-      >
-        Verify Certificate
-      </a>
-    </div>
-  </div>
-</Tab.Pane>
-
-                      <Tab.Pane eventKey="third">
-                        <p>Other relevant details coming soon...</p>
+                      <Tab.Pane eventKey="certificates">
+                        <Row className="certificate-grid">
+                          {certificates.map((certificate) => (
+                            <Col xs={12} sm={6} lg={4} key={certificate.title}>
+                              <CertificateCard {...certificate} />
+                            </Col>
+                          ))}
+                        </Row>
                       </Tab.Pane>
                     </Tab.Content>
                   </Tab.Container>
